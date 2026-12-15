@@ -1,0 +1,214 @@
+"""Gọi Google Gemini từ máy chủ Python. Khóa chỉ đọc từ biến môi trường, không bao giờ gửi xuống trình duyệt."""
+
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import os
+import asyncio
+import re
+from pathlib import Path
+
+# Đọc file .env ở thư mục gốc dự án (nếu có) để lấy GEMINI_API_KEY khi chạy trên máy.
+_env = Path(__file__).resolve().parent.parent / ".env"
+if _env.exists():
+    for _line in _env.read_text("utf-8").splitlines():
+        if "=" in _line and not _line.lstrip().startswith("#"):
+            _k, _v = _line.split("=", 1)
+            os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
+
+# Mặc định dùng Gemini Developer API (khóa AI Studio, dạng AIza... hoặc AQ....). Đặt GOOGLE_GENAI_USE_VERTEXAI=1 nếu dùng Vertex AI.
+VERTEX = os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "").lower() in ("1", "true")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash" if VERTEX else "gemini-flash-latest")
+MODEL_SMART = os.getenv("GEMINI_MODEL_SMART", MODEL)
+DAILY_LIMIT = int(os.getenv("AI_DAILY_LIMIT", "80"))
+GLOBAL_LIMIT = int(os.getenv("AI_GLOBAL_LIMIT", "5000"))  # tổng lượt AI mỗi ngày cho cả máy chủ, để bảo vệ ngân sách
+
+LANG_NAME = {"vi": "Vietnamese", "en": "English", "id": "Indonesian", "th": "Thai", "fil": "Filipino"}
+LEVEL_CEFR = ["Novice (Pre-A1)", "A1", "A2", "B1", "B2", "C1", "C2"]
+
+
+class AIError(Exception):
+    """code: no_key | limit | busy | failed | parse"""
+
+    def __init__(self, code: str, detail: str = ""):
+        super().__init__(code)
+        self.code = code
+        self.detail = detail
+
+
+_client = None
+_usage: dict[tuple[str, str], int] = {}
+
+
+# Dự phòng: GitHub Models (API kiểu OpenAI). Trong GitHub Codespaces có sẵn GITHUB_TOKEN nên không cần khóa riêng.
+GH_TOKEN = os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN") or ""
+GH_MODEL = os.getenv("GITHUB_MODEL", "openai/gpt-4.1-mini")
+GH_URL = os.getenv("GITHUB_MODELS_URL", "https://models.github.ai/inference/chat/completions")
+PROVIDER = os.getenv("AI_PROVIDER", "").lower()  # "gemini", "github" hoặc để trống (Gemini, lỗi khóa thì chuyển sang GitHub Models)
+
+
+def available() -> bool:
+    return bool(os.getenv("GEMINI_API_KEY") or os.getenv("TT_AI_MOCK") or GH_TOKEN)
+
+
+def _gh_call(msgs: list[dict], images, json_mode: bool, temperature: float) -> str:
+    import base64
+    import urllib.error
+    import urllib.request
+
+    out = []
+    for i, m in enumerate(msgs):
+        role = "assistant" if m["role"] == "assistant" else "user"
+        if images and i == len(msgs) - 1:
+            parts = [{"type": "image_url", "image_url": {"url": f"data:{mt};base64,{base64.b64encode(b).decode()}"}} for b, mt in images]
+            out.append({"role": role, "content": parts + [{"type": "text", "text": m["content"]}]})
+        else:
+            out.append({"role": role, "content": m["content"]})
+    body = {"model": GH_MODEL, "messages": out, "temperature": temperature}
+    if json_mode:
+        body["response_format"] = {"type": "json_object"}
+    req = urllib.request.Request(GH_URL, data=json.dumps(body).encode(), method="POST", headers={
+        "Authorization": f"Bearer {GH_TOKEN}", "Content-Type": "application/json", "Accept": "application/json",
+        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "tiantian-chinese"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            raw, code, ctype = r.read().decode(errors="replace"), r.status, r.headers.get("Content-Type", "")
+        try:
+            d = json.loads(raw)
+        except ValueError as e:
+            if code == 200 and raw.strip() and "html" not in ctype:  # có nơi trả thẳng câu trả lời dạng văn bản
+                return raw.strip()
+            msg = f"HTTP {code} {ctype}: {raw[:300]!r}"
+            print(f"[tt.ai] GitHub Models error ({GH_MODEL}): {msg}", flush=True)
+            raise AIError("failed", msg) from e
+    except urllib.error.HTTPError as e:
+        msg = f"{e.code} {e.read().decode(errors='replace')[:300]}"
+        print(f"[tt.ai] GitHub Models error ({GH_MODEL}): {msg}", flush=True)
+        raise AIError("busy" if e.code == 429 else "failed", msg) from e
+    except Exception as e:  # noqa: BLE001
+        print(f"[tt.ai] GitHub Models error ({GH_MODEL}): {e}", flush=True)
+        raise AIError("failed", str(e)[:300]) from e
+    if not isinstance(d, dict) or "choices" not in d:
+        return raw.strip()  # câu trả lời JSON của model được trả thẳng, không bọc trong "choices"
+    text = ((d.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+    if not text.strip():
+        raise AIError("failed", "empty answer")
+    return text.strip()
+
+
+async def _gh_generate(msgs, images, json_mode, temperature) -> str:
+    if not GH_TOKEN:
+        raise AIError("no_key")
+    return await asyncio.to_thread(_gh_call, msgs, images, json_mode, temperature)
+
+
+def _get_client():
+    global _client
+    if _client is None:
+        key = os.getenv("GEMINI_API_KEY")
+        if not key:
+            raise AIError("no_key")
+        from google import genai
+
+        _client = genai.Client(vertexai=True, api_key=key) if VERTEX else genai.Client(api_key=key)
+    return _client
+
+
+def bump(user: str) -> None:
+    """Giới hạn số lượt AI mỗi người mỗi ngày (đếm trong bộ nhớ máy chủ)."""
+    if (user or "").startswith("tool:"):
+        return  # công cụ chạy tay (dịch hàng loạt, tạo ảnh) không tính vào hạn mức
+    day = _dt.date.today().isoformat()
+    g = ("*", day)
+    if _usage.get(g, 0) >= GLOBAL_LIMIT:
+        raise AIError("busy")
+    k = (user or "anon", day)
+    n = _usage.get(k, 0) + 1
+    if n > DAILY_LIMIT:
+        raise AIError("limit")
+    _usage[k] = n
+    _usage[g] = _usage.get(g, 0) + 1
+    if len(_usage) > 50000:  # dọn các ngày cũ
+        for key in [key for key in _usage if key[1] != day]:
+            _usage.pop(key, None)
+
+
+async def generate(
+    prompt: str | list[dict],
+    *,
+    user: str = "",
+    images: list[tuple[bytes, str]] | None = None,
+    smart: bool = False,
+    json_mode: bool = False,
+    temperature: float = 0.6,
+) -> str:
+    if os.getenv("TT_AI_MOCK"):  # chỉ dùng khi kiểm thử giao diện, không cần khóa
+        return _mock(prompt if isinstance(prompt, str) else prompt[-1]["content"])
+    bump(user)
+    msgs = [{"role": "user", "content": prompt}] if isinstance(prompt, str) else prompt
+    if PROVIDER == "github" or (not os.getenv("GEMINI_API_KEY") and GH_TOKEN):
+        return await _gh_generate(msgs, images, json_mode, temperature)
+    from google.genai import types
+
+    client = _get_client()
+    contents = []
+    for i, m in enumerate(msgs):
+        parts = []
+        if images and i == len(msgs) - 1:
+            parts += [types.Part.from_bytes(data=b, mime_type=mt) for b, mt in images]
+        parts.append(types.Part.from_text(text=m["content"]))
+        contents.append(types.Content(role="model" if m["role"] == "assistant" else "user", parts=parts))
+    cfg = types.GenerateContentConfig(
+        temperature=temperature,
+        response_mime_type="application/json" if json_mode else None,
+    )
+    try:
+        r = await client.aio.models.generate_content(model=MODEL_SMART if smart else MODEL, contents=contents, config=cfg)
+    except Exception as e:  # noqa: BLE001
+        msg = str(e)
+        print(f"[tt.ai] Gemini error ({MODEL_SMART if smart else MODEL}): {msg[:400]}", flush=True)
+        if GH_TOKEN and PROVIDER != "gemini" and ("401" in msg or "403" in msg or "UNAUTHENTICATED" in msg or "API_KEY" in msg):
+            print("[tt.ai] Gemini key rejected, using GitHub Models instead", flush=True)
+            return await _gh_generate(msgs, images, json_mode, temperature)
+        if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
+            raise AIError("busy", msg[:200]) from e
+        raise AIError("failed", msg[:300]) from e
+    text = (r.text or "").strip()
+    if not text:
+        raise AIError("failed", "empty answer")
+    return text
+
+
+async def generate_json(prompt: str | list[dict], **kw) -> dict:
+    text = await generate(prompt, json_mode=True, **kw)
+    m = re.search(r"\{[\s\S]*\}", text)
+    try:
+        return json.loads(m.group(0) if m else text)
+    except Exception as e:  # noqa: BLE001
+        raise AIError("parse", text[:200]) from e
+
+
+def _mock(p: str) -> str:
+    if "study coach" in p:
+        return "Hôm nay hãy ôn 12 từ cũ trước rồi học 20 từ mới. Chú ý từ 歡迎, bạn hay chọn nhầm nghĩa."
+    if "into natural Traditional Chinese" in p:
+        return json.dumps({"zh": "我想買一張去臺南的火車票。", "pinyin": "wǒ xiǎng mǎi yì zhāng qù Táinán de huǒchē piào."}, ensure_ascii=False)
+    if "Read all the Chinese text" in p:
+        return json.dumps({"text": "珍珠奶茶 大杯 六十元", "translation": "Trà sữa trân châu, ly lớn, 60 đài tệ"}, ensure_ascii=False)
+    if "Translate this" in p:
+        return "Tôi học tiếng Trung ở Đài Loan, thấy rất thú vị. Cuối tuần tôi thường cùng bạn bè đi chợ đêm ăn uống."
+    if "study planner" in p:
+        return json.dumps({"summary": "Một tuần cân bằng ôn và học mới.", "days": [{"day": f"Ngày {i}", "focus": "Ôn từ yếu", "tasks": ["Ôn 15 từ", "Nghe hội thoại 10 phút"]} for i in range(1, 8)]}, ensure_ascii=False)
+    if "天天老師" in p:
+        return json.dumps({"zh": "你好！你是哪國人？", "pinyin": "nǐ hǎo! nǐ shì nǎ guó rén?", "translation": "Chào bạn! Bạn là người nước nào?", "correction": ""}, ensure_ascii=False)
+    if "pronunciation coach" in p:
+        return json.dumps({"pinyin": "wǒ xiǎng qù yèshì", "issues": [{"char": "想", "expected": "xiǎng", "likely": "xiàng", "tip": "Thanh 3: hạ giọng rồi lên."}], "overall": "Khá tốt, chú ý thanh 3."}, ensure_ascii=False)
+    if "short, interesting story" in p:
+        return json.dumps({"title": "夜市", "sentences": [{"zh": "我和朋友去夜市。", "pinyin": "wǒ hé péngyǒu qù yèshì.", "tr": "Tôi và bạn đi chợ đêm."}], "new": [{"w": "攤位", "pinyin": "tānwèi", "mean": "sạp hàng"}], "questions": [{"q": "Họ đi đâu?", "options": ["Chợ đêm", "Trường", "Ngân hàng", "Bệnh viện"], "answer": 0}]}, ensure_ascii=False)
+    if "Role-play" in p:
+        return json.dumps({"zh": "歡迎光臨！要吃什麼？", "pinyin": "huānyíng guānglín! yào chī shénme?", "translation": "Xin mời! Bạn muốn ăn gì?"}, ensure_ascii=False)
+    if "TOCFL Writing examiner" in p:
+        return json.dumps({"scores": {"task": 4, "vocabulary": 3, "grammar": 3, "coherence": 4}, "level": "A2", "summary": "Bài viết rõ ý.", "corrected": "我家有四個人。", "fixes": [{"wrong": "我家有四人", "right": "我家有四個人", "why": "Thiếu lượng từ 個."}]}, ensure_ascii=False)
+    return json.dumps({"summary": "Đây là menu quán trà sữa.", "lines": [{"zh": "珍珠奶茶", "pinyin": "zhēnzhū nǎichá", "tr": "trà sữa trân châu"}], "words": [{"w": "奶茶", "pinyin": "nǎichá", "mean": "trà sữa"}],
+                       "recognized": "好", "correct": True, "score": 82, "feedback": "Chữ cân đối.", "strokes": "Viết bộ 女 trước.", "score_x": 0}, ensure_ascii=False)

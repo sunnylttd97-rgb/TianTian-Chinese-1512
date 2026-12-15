@@ -1,0 +1,14 @@
+Tiantian Chinese · data statistics
+Words: 15462  | Lessons: 112  | CC-CEDICT entries: 102264
+Level 0 (Pre-A1): 405 words, Vietnamese meanings 405
+Level 1 (A1): 474 words, Vietnamese meanings 474
+Level 2 (A2): 587 words, Vietnamese meanings 587
+Level 3 (B1): 1319 words, Vietnamese meanings 1319
+Level 4 (B2): 2538 words, Vietnamese meanings 1106
+Level 5 (C1): 3713 words, Vietnamese meanings 619
+Level 6 (C2): 6174 words, Vietnamese meanings 702
+Official sample test OFF-A1 {'listening': 50, 'reading': 50}
+Official sample test OFF-B1 {'listening': 50, 'reading': 50}
+Official sample test OFF-C1 {'reading': 50}
+UI languages: Tiếng Việt, English, Bahasa Indonesia, ภาษาไทย, Filipino | keys per language: 296
+Character-to-pinyin entries: 12918

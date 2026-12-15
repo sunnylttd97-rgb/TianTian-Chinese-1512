@@ -1,0 +1,21 @@
+[
+ {
+  "name": "TBCL 華語文能力基準詞表 2026",
+  "by": "國家教育研究院 NAER",
+  "url": "https://coct.naer.edu.tw/",
+  "use": "word list, levels, zhuyin, Taiwan pinyin"
+ },
+ {
+  "name": "CC-CEDICT",
+  "by": "MDBG & contributors",
+  "url": "https://www.mdbg.net/chinese/dictionary?page=cc-cedict",
+  "license": "CC BY-SA 4.0",
+  "use": "English definitions, simplified forms, extended lookup"
+ },
+ {
+  "name": "Âm Hán-Việt",
+  "by": "Tiantian (AI-assisted, cross-checked with Unicode Unihan 17.0)",
+  "url": "https://www.unicode.org/reports/tr38/",
+  "use": "Hán-Việt readings"
+ }
+]

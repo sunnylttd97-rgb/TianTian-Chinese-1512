@@ -1,0 +1,26 @@
+rootdir: /home/claude/course_repo
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 20 items
+
+tests/test_core.py::test_every_language_has_every_key PASSED             [  5%]
+tests/test_core.py::test_placeholders_match_english[vi] PASSED           [ 10%]
+tests/test_core.py::test_placeholders_match_english[en] PASSED           [ 15%]
+tests/test_core.py::test_placeholders_match_english[id] PASSED           [ 20%]
+tests/test_core.py::test_placeholders_match_english[th] PASSED           [ 25%]
+tests/test_core.py::test_placeholders_match_english[fil] PASSED          [ 30%]
+tests/test_core.py::test_exam_answers_valid_and_numbered[A1.json] PASSED [ 35%]
+tests/test_core.py::test_exam_answers_valid_and_numbered[B1.json] PASSED [ 40%]
+tests/test_core.py::test_exam_answers_valid_and_numbered[C1.json] PASSED [ 45%]
+tests/test_core.py::test_exam_answers_valid_and_numbered[exam_a1.json] PASSED [ 50%]
+tests/test_core.py::test_lessons_have_vietnamese_meanings PASSED         [ 55%]
+tests/test_core.py::test_lesson_quiz_answers_in_range PASSED             [ 60%]
+tests/test_core.py::test_vietnamese_distractors_stay_vietnamese PASSED   [ 65%]
+tests/test_core.py::test_pron_exact_and_homophone PASSED                 [ 70%]
+tests/test_core.py::test_pron_tone_error_is_half PASSED                  [ 75%]
+tests/test_core.py::test_pron_missing_chars PASSED                       [ 80%]
+tests/test_core.py::test_split_pinyin PASSED                             [ 85%]
+tests/test_core.py::test_merge_keeps_both_sides PASSED                   [ 90%]
+tests/test_core.py::test_merge_without_remote_is_identity PASSED         [ 95%]
+tests/test_core.py::test_handwriting_model_recognises_dataset_style_input PASSED [100%]
+
+============================== 20 passed in 1.22s ==============================

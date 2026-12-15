@@ -1,0 +1,15 @@
+.states
+.web
+assets/external/
+.web/
+.states/
+__pycache__/
+*.py[cod]
+reflex.log
+*.db
+.env
+.pytest_cache/
+uploaded_files/
+*.tmp
+dli/hw_cache.npz*
+dli/data/

@@ -1,0 +1,92 @@
+{
+ "L1": {
+  "zh": "第一部分 看圖回答",
+  "vi": "Phần 1 · Nhìn tranh trả lời",
+  "en": "Part 1 · Picture description",
+  "instr": {
+   "zh": "在這個部分，每題有一張圖片，你會先聽到一個問題，接著再聽到(A)(B)(C)三個選項，請根據圖片從(A)(B)(C)中選出正確的答案。每題念兩次。",
+   "vi": "Mỗi câu có một bức tranh. Bạn nghe một câu hỏi và ba phương án (A)(B)(C), rồi chọn đáp án đúng theo tranh. Mỗi câu đọc hai lần.",
+   "en": "Each question has a picture. You hear a question and three options (A)(B)(C); choose the answer that matches the picture. Each question is read twice."
+  }
+ },
+ "L2": {
+  "zh": "第二部分 問答理解",
+  "vi": "Phần 2 · Hỏi đáp",
+  "en": "Part 2 · Single-round dialogue",
+  "instr": {
+   "zh": "在這個部分，每題有(A)(B)(C)三張圖片，你會聽到一問一答的對話，請根據對話的內容，選出合適的圖片。每題念兩次。",
+   "vi": "Mỗi câu có ba bức tranh (A)(B)(C). Bạn nghe một câu hỏi và một câu trả lời, rồi chọn tranh phù hợp. Mỗi câu đọc hai lần.",
+   "en": "Each question has three pictures. You hear a short question and answer; choose the matching picture. Each question is read twice."
+  }
+ },
+ "L3": {
+  "zh": "第三部分 對話理解",
+  "vi": "Phần 3 · Hội thoại",
+  "en": "Part 3 · Multiple-round dialogue",
+  "instr": {
+   "zh": "在這個部分，每題有(A)(B)(C)三張圖片，你會聽到一段對話和一個問題，請根據對話的內容，選出合適的圖片。每題念兩次。",
+   "vi": "Mỗi câu có ba bức tranh (A)(B)(C). Bạn nghe một đoạn hội thoại và một câu hỏi, rồi chọn tranh đúng. Mỗi câu đọc hai lần.",
+   "en": "Each question has three pictures. You hear a dialogue and a question; choose the matching picture. Each question is read twice."
+  }
+ },
+ "L4": {
+  "zh": "第四部分 對話",
+  "vi": "Phần 4 · Hội thoại (chọn chữ)",
+  "en": "Part 4 · Dialogue",
+  "instr": {
+   "zh": "在這個部分，你會聽到一段對話和一個問題，請從(A)(B)(C)(D)四個選項中選出正確的答案。每題只念一遍。",
+   "vi": "Bạn nghe một đoạn hội thoại và một câu hỏi, rồi chọn đáp án đúng trong bốn phương án (A)(B)(C)(D). Mỗi câu chỉ đọc một lần.",
+   "en": "You hear a dialogue and a question; choose the correct answer from (A)(B)(C)(D). Each question is read once."
+  }
+ },
+ "R1": {
+  "zh": "第一部分 單句理解",
+  "vi": "Phần 1 · Hiểu câu",
+  "en": "Part 1 · Sentence comprehension",
+  "instr": {
+   "zh": "在這個部分，你會看到一個句子和(A)(B)(C)三張圖片，請根據句子的意思，選出最合適的圖片。",
+   "vi": "Bạn đọc một câu và chọn bức tranh (A)(B)(C) phù hợp nhất với nghĩa của câu.",
+   "en": "Read the sentence and choose the picture (A)(B)(C) that matches it best."
+  }
+ },
+ "R2": {
+  "zh": "第二部分 看圖釋義",
+  "vi": "Phần 2 · Nhìn tranh chọn câu",
+  "en": "Part 2 · Picture description",
+  "instr": {
+   "zh": "在這個部分，你會看到一張圖片和(A)(B)(C)三個句子，請選出最符合圖片意思的句子。",
+   "vi": "Bạn xem một bức tranh và chọn câu (A)(B)(C) mô tả đúng nhất bức tranh.",
+   "en": "Look at the picture and choose the sentence (A)(B)(C) that describes it best."
+  }
+ },
+ "R3": {
+  "zh": "第三部分 選詞填空",
+  "vi": "Phần 3 · Chọn từ điền chỗ trống",
+  "en": "Part 3 · Gap filling",
+  "instr": {
+   "zh": "在這個部分，每個題組會有一張情境圖片，圖片下面有五個句子，請根據圖片情境，選出最合適的答案。",
+   "vi": "Mỗi chủ đề câu hỏi có một bức tranh tả tình huống, bên dưới có 5 câu. Hãy căn cứ vào tình huống trong tranh để chọn đáp án thích hợp nhất.",
+   "en": "Each group has a picture of a situation followed by five sentences. Choose the best answer for each based on the picture."
+  }
+ },
+ "R4": {
+  "zh": "第四部分 完成段落",
+  "vi": "Phần 4 · Hoàn thành đoạn văn",
+  "en": "Part 4 · Paragraph completion",
+  "instr": {
+   "zh": "在這個部分，你會看到一段短文，短文中有五個空格，短文下方有六個選項。請選出最適合每個空格的答案。注意，一個選項只能用一次。",
+   "vi": "Đoạn văn có năm chỗ trống và sáu phương án bên dưới. Chọn đáp án phù hợp cho mỗi chỗ trống; mỗi phương án chỉ dùng một lần.",
+   "en": "The passage has five gaps and six options. Choose the best option for each gap; each option can be used once."
+  }
+ },
+ "R5": {
+  "zh": "第五部分 閱讀理解",
+  "vi": "Phần 5 · Đọc hiểu",
+  "en": "Part 5 · Reading comprehension",
+  "instr": {
+   "zh": "在這個部分，請閱讀短文，並根據內容回答問題。",
+   "vi": "Đọc đoạn văn và trả lời câu hỏi theo nội dung.",
+   "en": "Read the texts and answer the questions."
+  }
+ }
+}

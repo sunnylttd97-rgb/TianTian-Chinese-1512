@@ -1,0 +1,548 @@
+7|Em chào thầy/cô ạ!
+8|Anh ấy là ai?
+54|Đây là lần đầu tiên tôi đến Đài Loan.
+55|Bây giờ là 3 giờ 10 phút.
+161|Bạn nam kia là anh trai tôi.
+162|Lớp chúng tôi có mười bạn nữ.
+170|Con đường này rất dài.
+192|Dạo này tôi hơi mập.
+113|Bạn đang tìm gì vậy?
+193|Anh ấy thấp hơn tôi.
+194|Cô ấy rất gầy.
+195|Chiếc điện thoại này giá mười nghìn tệ.
+197|Muộn quá rồi, chúng ta về nhà thôi.
+206|Tôi sợ chó.
+207|Phong cảnh ở đây rất đẹp.
+9|Xin hãy viết họ tên của bạn.
+12|Anh ấy đã từng đến Trung Quốc.
+14|Tôi muốn đi Nhật chơi.
+271|Mau dậy đi, sắp muộn rồi!
+204|Mấy quyển sách này cũ rồi, chúng là của bố tôi.
+220|Chữ này có nghĩa là gì?
+288|Không sao, để lần sau nói.
+9709|Đứa bé đang cầm quả bóng bay.
+83|Cho tôi mượn một cây bút được không?
+218|Làm ơn cho tôi một tờ giấy.
+223|Ngày nào tôi cũng học tiếng Trung.
+234|Xin lỗi, tôi viết sai rồi.
+254|Nếu ngày mai không mưa thì chúng ta đi leo núi.
+259|Tôi đã mua một bông hoa.
+260|Tôi thích ăn cá.
+147|Bạn ăn cơm chưa?
+358|Tôi không uống rượu.
+380|Đồ uống của tôi không lấy đá.
+370|Buổi sáng tôi ăn bánh mì.
+371|Trái cây Đài Loan rất ngon.
+372|Chuối bao nhiêu tiền một cân?
+373|Đồ ăn ở đây rất rẻ.
+374|Để giảm rác thải nhựa, nhiều người tự mang cốc khi mua đồ uống.
+378|Tôi thích sô-cô-la.
+352|Bạn biết dùng đũa không?
+390|Tôi đến ngay.
+52|Trẻ con đều thích chơi.
+9710|Chúng ta chơi bóng nhé.
+346|Tóc cô ấy ngắn.
+347|Tôi ăn no rồi.
+349|Bạn rất giống mẹ bạn.
+341|Quần áo của chúng tôi giống nhau.
+343|Tôi thấy anh ấy rồi.
+344|Bạn có nghe thấy không?
+9703|Nhớ mang theo bình nước.
+9711|Hôm nay trời âm u.
+122|Đó là sách của tôi.
+291|Bạn muốn cái nào?
+307|Mời lấy một cái.
+314|Trước cửa có một chiếc xe.
+296|Bên ngoài đang mưa.
+313|Máy bay mấy giờ cất cánh?
+130|Điện thoại của bạn ở đằng kia.
+93|Tôi không biết tên anh ấy.
+165|Anh Vương mua một đôi giày trên mạng, nhận hàng xong mới thấy cỡ quá nhỏ.
+166|Bà Vương là hàng xóm của tôi.
+167|Anh ấy có một con gái.
+168|Con trai anh ấy năm tuổi.
+172|Năm sau tôi sẽ đi Đài Loan.
+196|Tôi đã đợi hai tiếng đồng hồ.
+199|Ngày kia là sinh nhật tôi.
+201|Năm sau nữa tôi sẽ tốt nghiệp.
+233|Vừa nghe tin này, anh ấy lập tức gọi điện báo cho gia đình.
+391|Tôi ăn cơm trước, sau đó làm bài tập.
+179|Chủ nhật tôi không đi làm.
+9704|Tôi muốn uống nước cam.
+9701|chúng tôi, các bạn, họ
+261|Đây là thịt gà.
+262|Con bò đang ăn cỏ.
+263|Chú heo con rất dễ thương.
+243|Tôi đợi bạn ở cửa.
+249|Món ăn quán này khá ngon.
+94|Anh ấy vừa ăn cơm vừa xem ti vi.
+189|Bạn đã đi qua mấy nước rồi?
+198|Hôm kia tôi đi xem phim.
+200|Tôi đến Đài Loan từ năm kia.
+209|Bạn thật sự muốn đi à?
+237|Câu này khó quá.
+76|Hôm nay tôi rất bận.
+222|Cô ấy vẽ rất giỏi.
+388|Anh ấy đứng bên cạnh tôi.
+9705|Bánh kem dâu tây rất ngon.
+9702|Haha, buồn cười quá!
+103|Chúng ta đi thôi!
+280|Chú cún nhảy rất cao.
+282|Cô ấy đang hát.
+283|Bài hát này rất hay.
+101|Trước đây tôi sống ở Việt Nam.
+287|Để tôi giới thiệu một chút, đây là bạn tôi.
+225|Sao bạn không đến?
+389|Đừng đi!
+9706|trứng xào cà chua
+9707|Vẽ tranh bằng bút màu.
+319|Chân tôi đau quá.
+332|Anh ấy khỏi bệnh rồi.
+321|Mắt cô ấy rất to.
+326|Tai anh ấy rất to.
+333|Ngày mai tôi phải đi khám bệnh.
+322|Mũi tôi khó chịu.
+331|Há miệng ra.
+214|Tôi đã mua ít trái cây.
+119|Xin lỗi, tôi đến muộn.
+230|Bạn đọc to câu này nhé.
+9708|Cho mình mượn cục tẩy được không?
+416|Tôi vừa mới về đến nhà.
+7532|Tôi là người Việt Nam.
+589|Chào mừng đến Đài Loan!
+544|Tháng sau tôi chuyển nhà.
+499|Tôi ở ký túc xá của trường.
+435|Tôi quen ngủ sớm.
+492|Mai tôi trả tiền bạn.
+406|Anh ấy đang ăn cơm.
+458|Lớp chúng tôi có hai mươi học sinh.
+395|Số điện thoại của tôi là 0912…
+409|Thành phố Đài Bắc rất lớn.
+410|Lớp chúng tôi có hai mươi học sinh.
+412|Con phố này có nhiều đồ ăn vặt.
+423|Cô ấy cười rất vui.
+424|Đứa bé đang khóc.
+437|Hôm nay còn lạnh hơn hôm qua.
+396|Năm nay ông nội tám mươi tuổi.
+398|Gia đình tôi rất ấm áp.
+399|Đừng lấy đồ của người khác.
+400|Vé người lớn ba trăm tệ một vé.
+401|Trên xe buýt nên nhường ghế cho người già.
+402|Anh ấy còn rất trẻ.
+403|Các bạn nam đang chơi bóng.
+404|Các bạn nữ đang trò chuyện.
+405|Số điện thoại của bạn là bao nhiêu?
+625|Đây là ảnh gia đình tôi.
+537|Chú cún đã lớn rồi.
+667|Chiếc đồng hồ này rất đẹp.
+547|Chúng tôi về nhà ăn Tết.
+397|Món bà nội nấu rất ngon.
+425|Rất vui được làm quen với bạn.
+586|Này, bạn làm rơi đồ rồi!
+590|Tôi đã gửi cho bạn một lá thư.
+591|Tôi ra sân bay đón bạn.
+594|Điện thoại của tôi hỏng rồi.
+598|Tôi nhận được một lá thư.
+605|Bạn giúp tôi được không?
+607|Làm ơn kéo cửa ra.
+408|Xin hãy viết địa chỉ của bạn.
+414|Tuần sau tôi rất bận.
+415|Ngày xưa có một đứa trẻ…
+418|Năm sau họ sẽ kết hôn.
+426|Lúc đi thi tôi rất căng thẳng.
+427|Con mèo này rất dễ thương.
+428|Đừng giận nữa.
+429|Nghe tin này tôi rất buồn.
+430|Anh ấy rất thông minh.
+431|Tôi tin bạn.
+432|Anh ấy có nhiều kinh nghiệm làm việc.
+433|Bạn vất vả rồi!
+707|một tờ báo
+564|Tôi đã đến đó hai lần.
+626|Phong cảnh ở đây rất đẹp.
+8619|Tôi vẫn chưa ăn cơm.
+7529|Mai đi xem phim nhé, được không?
+7528|Được thôi, mình đi nào.
+677|Hôm nay khá nóng.
+7530|Chợ đêm rất vui.
+610|Nhà ga cách đây rất gần.
+490|Mời nộp bài tập.
+7542|Chúng mình cùng đi ăn nhé.
+597|Bé ơi, con mấy tuổi rồi?
+581|Hôm nay nhà có khách.
+582|Đừng khách sáo!
+587|Phiền bạn mở cửa giúp tôi.
+595|Cảm ơn bạn đã giúp đỡ.
+596|Bạn bè giúp tôi rất nhiều.
+599|Viết địa chỉ lên phong bì.
+600|Rất vui được làm quen với bạn.
+602|Nghe nói bạn sắp kết hôn!
+603|Mai chúng ta gặp nhau nhé.
+604|Tôi có việc phải làm.
+606|Ví tiền của tôi mất rồi.
+609|Trời mưa rồi, làm sao đây?
+520|Tiền thuê nhà một tháng bao nhiêu?
+656|Thanh toán ở đâu ạ?
+515|Nóng quá, bật máy lạnh đi.
+516|Sữa ở trong tủ lạnh.
+632|Nhà tôi gần trường.
+639|Nhà bạn có xa không?
+521|Tôi muốn thuê một phòng khép kín.
+519|Căn phòng rất sạch sẽ.
+507|Mẹ đang nấu cơm trong bếp.
+508|Chúng tôi xem ti vi ở phòng khách.
+500|Trong nhà rất tối.
+513|Tuy nhiên, các nhà ngôn ngữ học lưu ý rằng máy móc tuy giỏi xử lý văn bản chuẩn hóa nhưng thường khó nắm bắt ẩn dụ, lối chơi chữ và bối cảnh văn hóa trong tác phẩm văn học.
+514|Làm ơn bật đèn.
+517|Tôi đã mua một chiếc máy tính.
+518|Mất điện rồi.
+523|Cẩn thận lửa!
+526|Quyển sách rơi xuống đất.
+527|Con sông này rất dài.
+528|Nhật Nguyệt Đàm là hồ rất nổi tiếng.
+529|Anh ấy biết cưỡi ngựa.
+530|Trên cây có một con chim.
+531|Tôi nuôi một con mèo.
+532|Con chó này rất thông minh.
+533|Chúng ta ra biển chơi đi.
+585|Alô, xin hỏi anh Vương có nhà không ạ?
+7533|Cuối tuần bạn làm gì?
+541|Mai bạn có rảnh không?
+497|Tôi đọc sách ở thư viện.
+539|Tôi đang giặt quần áo.
+545|Treo quần áo lên.
+546|Vào nhà xin cởi giày.
+540|Tôi tắm vào buổi tối.
+542|Tôi phát hiện ví tiền không thấy đâu nữa.
+454|Anh ấy là giáo viên tiểu học.
+455|Em gái tôi đang học cấp ba.
+457|Tháng sau khai giảng.
+460|Bài tập hôm nay nhiều quá.
+464|Thầy giáo viết chữ lên bảng đen.
+469|Xin hãy trả lời câu hỏi của tôi.
+479|Tôi cho rằng đây là cách hay.
+495|Quyển sách này rất hữu ích.
+483|Tôi quên mang điện thoại.
+491|Tôi mượn sách của bạn được không?
+9717|Tôi đã viết một tấm thiệp sinh nhật.
+9725|một phần khoai tây chiên
+9734|Vẽ tranh bằng bút sáp màu.
+9747|Phía đông là biển.
+9736|Chúng ta đi đánh cầu lông nhé.
+737|Có người thích đồ ngọt.
+714|Tôi không sợ cay.
+715|Thơm quá!
+608|Được thôi!
+710|Món này có vị rất ngon.
+655|Cửa hàng này bán gì?
+699|Cà phê không cho đường.
+706|một cây bút
+708|Con phố cổ này trước đây từng rất nhộn nhịp, về sau vì giao thông đổi tuyến nên sa sút.
+711|Chanh rất chua.
+712|Thuốc này rất đắng.
+713|Canh mặn quá.
+717|Bạn thích loại trái cây nào?
+718|một gói bánh quy
+722|Chúng ta đi nướng thịt đi.
+692|Táo hai mươi tệ một quả.
+693|Mùa hè ăn dưa hấu rất dễ chịu.
+694|Cho hai chai bia.
+695|Cho tôi một ly hồng trà.
+696|Buổi chiều ăn chút đồ lót dạ.
+698|Ăn nhiều rau xanh vào.
+702|Ăn canh phải dùng thìa.
+719|Tôi ăn hết sạch rồi.
+720|Mọi người đều đến rồi.
+697|Tôi muốn ăn kem.
+9750|Chào buổi sáng thầy/cô ạ!
+7535|Ăn tại đây hay mang về?
+444|Ông chủ ơi, cho tôi một bát mì.
+543|Một ngày ăn ba bữa.
+690|Bữa sáng tôi ăn bánh sandwich.
+691|Cho tôi một cái hamburger.
+700|Làm ơn cho tôi một cái nĩa.
+701|Cẩn thận con dao.
+703|một đĩa cơm chiên
+705|một chai nước
+709|Tôi ăn một nửa.
+659|Con phố này có nhiều cửa hàng.
+461|Thành tích học tập của cậu ấy rất tốt.
+465|Mời mở sách giáo khoa ra.
+474|Ý tưởng của bạn rất hay.
+480|Thầy giảng rất rõ ràng.
+496|Tiếng Trung của bạn tiến bộ rồi.
+484|Bạn giỏi quá!
+498|Xin hỏi nhà vệ sinh ở đâu?
+7943|Bạn thích con vật gì?
+9718|Trong ấm có trà nóng.
+9726|Trẻ con thích ăn gà viên.
+9740|Bị ốm thì phải đeo khẩu trang.
+9748|Nhà ga ở phía nam.
+9737|Tết Đoan Ngọ có cuộc đua thuyền rồng.
+675|Áo khoác của bạn đâu rồi?
+680|Tôi thử được không?
+436|Tất nhiên là được!
+644|Chuyến xe cuối cùng là mấy giờ?
+679|Anh ấy đang đội mũ.
+681|Cái thùng này rất nhẹ.
+682|Cặp sách của bạn nặng quá.
+658|Tôi mua từ điển ở hiệu sách.
+660|Mẹ đi chợ mua thức ăn.
+663|Sức khỏe là quan trọng nhất.
+665|Tôi lấy cái màu vàng.
+666|Cô ấy mặc áo màu trắng.
+672|Mùa đông phải mặc áo khoác dày.
+674|Túi xách của cô ấy rất đẹp.
+676|Đi đường cẩn thận nhé!
+683|Trông anh ấy rất mệt.
+685|Câu hỏi này rất đơn giản.
+688|Hình như anh ấy bị ốm.
+689|Lạ quá!
+662|Có thể dùng thẻ tín dụng không?
+678|Chúng tôi cao gần bằng nhau.
+668|Tôi đã mua ba đôi tất.
+670|Cô ấy mặc một chiếc váy.
+671|Cái quần này dài quá.
+7549|Cửa hàng tiện lợi mở cửa 24 giờ.
+716|một con cá
+664|Bạn thích màu gì?
+569|Tôi đã mua hai vé.
+636|Tôi đưa bạn về nhà.
+637|Đặt sách lên bàn.
+638|Ga tàu điện ngầm rất gần.
+640|Chào hỏi thầy giáo.
+642|Bút của tôi rơi rồi.
+611|Anh ấy lái ô tô đi làm.
+613|Qua đường phải cẩn thận.
+617|Tôi thích đi du lịch.
+618|Chúng tôi ở khách sạn này.
+619|Nhà nghỉ này rất rẻ.
+620|Bạn có cần túi không?
+621|Chúng ta đi tham quan bảo tàng.
+624|Ở đây có được chụp ảnh không?
+631|Tôi ngồi giữa họ.
+633|Ngày mai anh ấy rời Đài Loan.
+634|Xe buýt chạy qua nhà tôi.
+615|Ở ngã tư có đèn giao thông.
+628|Mặt trời lặn ở phía tây.
+629|Đài Bắc ở miền bắc Đài Loan.
+630|Hoa Liên ở miền đông Đài Loan.
+612|Tôi ra sân bay đón bạn.
+584|Xin lỗi, cho hỏi đến nhà ga đi đường nào?
+592|Bưu điện ở đâu?
+635|Đi thẳng về phía trước.
+614|Rẽ phải ở ngã tư.
+641|Phía trước rẽ trái.
+8618|Tôi thấy anh ấy ở công viên.
+593|Tôi đến ngân hàng đổi tiền.
+616|Ngân hàng ở đối diện bưu điện.
+583|Cảm ơn! — Không có gì.
+622|Bạn có bản đồ không?
+453|Nếu trời mưa thì tôi không đi.
+623|Chiếc máy ảnh này rất đắt.
+462|Bạn nói được mấy thứ tiếng?
+466|Chữ này tôi tra từ điển.
+475|Chúng ta cùng học nhé.
+482|Bạn có nhớ tên anh ấy không?
+470|Câu này bạn trả lời đúng rồi.
+485|Ba giờ chiều mai được không?
+7518|Tôi muốn về nghỉ ngơi.
+9712|Tôi đau răng, phải đi nha sĩ.
+9719|Cho tôi một đĩa cơm chiên.
+9727|Bố nấu ăn rất giỏi.
+9741|Ăn nhiều đường sẽ bị sâu răng.
+9738|Tết Trung thu ăn bánh trung thu.
+450|Cuối tuần bạn định làm gì?
+732|Sao hôm nay nóng thế?
+481|Tôi quyết định đi du học Đài Loan.
+7534|Được, không vấn đề gì.
+725|Uống trà hay cà phê đều được.
+7598|Chúng ta đi dạo bờ biển nhé.
+572|Chúng tôi vừa uống trà vừa trò chuyện.
+551|Anh ấy đang đá bóng.
+558|Tôi đi xe máy đi làm.
+567|Hôm qua có một trận đấu bóng.
+578|Chào các bạn.
+579|Trời trở lạnh rồi.
+580|Mười giờ anh ấy mới dậy.
+548|Chúc mừng năm mới!
+549|Tôi biết bơi.
+552|Bạn có thích xem bóng đá không?
+553|Chúng ta đi chơi bóng rổ đi.
+554|Cô ấy chơi quần vợt rất giỏi.
+555|Bóng chày rất được ưa chuộng ở Đài Loan.
+556|Trận đấu mấy giờ bắt đầu?
+557|Bắt đầu vào học rồi.
+560|Ngày nào tôi cũng lên mạng.
+561|Mạng ở đây rất nhanh.
+562|Mời vào trang web của chúng tôi.
+563|Bố đang đọc báo.
+568|Bạn thích nhạc gì?
+684|Hôm nay là một ngày đặc biệt.
+704|một lát bánh mì
+601|Dạo này bạn khỏe không?
+566|Bộ phim này rất hay.
+565|Hẹn gặp ở rạp chiếu phim.
+570|Cuối tuần trường có hoạt động.
+571|Mẹ kể chuyện cho tôi nghe.
+575|Anh ấy lúc nào cũng đến muộn.
+576|Tôi ăn no rồi.
+577|Về sau chúng tôi trở thành bạn thân.
+550|Sáng nào anh ấy cũng chạy bộ.
+559|Tôi đạp xe đến trường.
+467|Qua đường phải chú ý xe cộ.
+477|Bạn có tham gia cuộc thi không?
+493|Chúng ta nghĩ cách đi.
+471|Hãy nói một câu tiếng Trung.
+486|Mời xem dòng thứ ba.
+7523|Bộ phim này rất hay.
+9713|Cô ấy thích màu tím.
+9721|Cơm cà ri thơm quá.
+9728|Chúng tôi gọi món được chưa?
+9743|Trên tường có một con nhện.
+7694|Tôi mua được vé buổi hòa nhạc rồi!
+9739|Giáng sinh vui vẻ!
+653|Hôm nay tôi hơi mệt trong người.
+649|Mau đi rửa mặt.
+650|Cảm ơn bạn đã quan tâm.
+652|Tôi khát quá, muốn uống nước.
+645|Người bệnh cần nghỉ ngơi nhiều.
+651|Chúc bạn sức khỏe dồi dào.
+654|Tôi đeo kính.
+646|Tóc cô ấy rất dài.
+648|Tôi đói bụng rồi.
+647|Ngón tay tôi bị thương.
+456|Ngày nào tôi cũng đi bộ đến trường.
+459|Em học lớp mấy?
+463|Tôi đang học tiếng Hoa.
+468|Anh ấy học bài ở thư viện.
+478|Tôi có hứng thú với văn hóa Đài Loan.
+494|Học tiếng Trung có cách nào hay?
+472|Nhìn tranh và nói.
+487|Thầy giảng rất chậm.
+7531|Mấy giờ chúng ta ăn tối?
+9714|quần áo màu cam
+9722|canh bí đỏ
+9729|Lớp chúng tôi có ba mươi người.
+9744|Trong ao có cá.
+9730|Cậu ấy vẫn còn là học sinh tiểu học.
+9742|Xe cứu hỏa đến rồi.
+422|Mùa đông phải mặc áo khoác.
+730|Tuy rất mệt nhưng rất vui.
+524|Bạn đã từng thấy tuyết chưa?
+627|Tôi sống ở miền nam Đài Loan.
+407|Mau đến ăn đi!
+421|Tôi thích mùa thu nhất.
+419|Hoa mùa xuân rất đẹp.
+420|Mùa hè ở Đài Loan rất nóng.
+7553|Chúng ta ra ngoài đi dạo nhé.
+7545|Trên núi rất lạnh.
+573|Thỉnh thoảng tôi tự nấu ăn.
+525|Trên núi có tuyết rơi.
+534|Xin đừng giẫm lên cỏ.
+535|Trong công viên có nhiều cây.
+536|một con mèo
+502|Tòa nhà đó rất cao.
+503|Tôi sống ở tầng trên.
+504|Tầng dưới có một cửa hàng tiện lợi.
+505|Cẩn thận cầu thang.
+506|Thang máy hỏng rồi.
+510|Căn nhà này có sẵn nội thất.
+511|Con mèo ngủ trên ghế sofa.
+522|Tôi muốn đi du lịch khắp thế giới.
+538|Mặt trời lên rồi.
+512|Tôi đã mua một hộp bánh quy.
+588|Đây là quà tặng bạn.
+643|Cứ đi thẳng về phía trước.
+657|Mong là mai trời không mưa.
+727|Làm ơn đóng cửa lại.
+728|Bánh kem của tôi bị ăn mất rồi.
+729|Mẹ không cho tôi ra ngoài.
+734|Được rồi, tôi biết rồi.
+735|Bạn đến rồi à!
+738|Tôi đi thay bạn.
+741|Anh ấy đi chầm chậm.
+726|Nếu bạn rảnh thì đến nhé.
+731|Bạn bận thế, để tôi tự đi.
+733|Lúc đầu tôi định đi, sau lại không muốn nữa.
+736|Tôi tưởng bạn không đến nữa.
+724|Tôi muốn đi nhưng không có thời gian.
+739|Xin đợi một chút.
+488|Cà phê có cho đường không?
+7541|Buổi tối tôi tự nấu cơm.
+9715|Mang mấy cái quần lót?
+9723|Tôi không ăn hành tây.
+9731|Nhìn tranh kể chuyện.
+9745|Trường học ở phía bắc công viên.
+9732|Ngày mai trường có hội thao.
+9749|Đồn cảnh sát ở đâu?
+721|Bạn cần giúp không?
+574|Bình thường tôi dậy lúc sáu giờ.
+476|Luyện tập nhiều sẽ tiến bộ.
+438|Anh ấy làm việc ở bệnh viện.
+439|Bố tôi mở một công ty.
+441|Công nhân đang xây nhà.
+442|Chị tôi là y tá.
+443|Bác tài xế xe buýt rất thân thiện.
+445|Tôi bắt đầu làm việc lúc tám giờ.
+446|Mấy giờ bạn tan làm?
+447|Khả năng tiếng Trung của anh ấy rất tốt.
+448|Cô ấy học tiếng Trung rất chăm chỉ.
+452|Đây là cơ hội rất tốt.
+440|Thầy giáo đang ở văn phòng.
+451|Đây là kế hoạch du lịch của tôi.
+473|Phần này rất quan trọng.
+489|Bạn tính xem hết bao nhiêu tiền.
+7577|Nhà thuốc ở cạnh bệnh viện.
+9716|Đây là khăn tay của tôi.
+9724|Gà rán ăn với cola.
+9733|Dán lại bằng keo.
+9746|Mặt trời ở phía tây.
+9735|Bọn trẻ đang chơi cầu trượt.
+9720|Tết Đoan Ngọ ăn bánh ú.
+1097|Nhiều người tưởng uống nhiều cà phê giúp tỉnh táo, nhưng bác sĩ lưu ý uống quá nhiều trong ngày lại ảnh hưởng giấc ngủ, khiến hôm sau càng mệt hơn.
+1094|Ngoài ra, thư viện vừa lắp thêm máy mượn sách tự động, bạn đọc không cần xếp hàng mà vẫn tự làm được thủ tục mượn sách.
+1034|Chất lượng dịch máy bằng trí tuệ nhân tạo đã tiến bộ vượt bậc trong mười năm qua, nhiều doanh nghiệp đã dùng nó thay một phần người dịch.
+1024|Lớp tiếng Trung ngày mai dời sang hai giờ chiều, ở phòng 302 tầng ba.
+1059|Tuy nhiên, các nhà ngôn ngữ học lưu ý rằng máy móc tuy giỏi xử lý văn bản chuẩn hóa nhưng thường khó nắm bắt ẩn dụ, lối chơi chữ và bối cảnh văn hóa trong tác phẩm văn học.
+949|Tình tiết bộ phim này rất hồi hộp, khiến khán giả từ đầu đến cuối không nỡ rời ghế.
+997|Tuy nhiên, giới phê bình chỉ ra có người biến lối sống tối giản thành một nhãn tiêu dùng mới, vứt đồ cũ xong lại mua hàng loạt sản phẩm "phong cách tối giản", trái với ý nghĩa ban đầu.
+813|Vấn đề giao thông của thành phố này ngày càng nghiêm trọng, chính phủ đang tìm cách cải thiện.
+1200|Dù ngày mai bạn có rảnh hay không, chúng tôi vẫn sẽ đợi bạn.
+1201|Dù ngày mai bạn có rảnh hay không, chúng tôi vẫn sẽ đợi bạn.
+1163|Ngoài ra, thư viện vừa lắp thêm máy mượn sách tự động, bạn đọc không cần xếp hàng mà vẫn tự làm được thủ tục mượn sách.
+1179|Cô ấy nói chuyện rất lịch sự, chưa bao giờ làm người khác thấy khó chịu.
+1185|Vừa nghe tin này, anh ấy lập tức gọi điện báo cho gia đình.
+2166|Các thị trấn gia nhập liên minh "thành phố chậm" phải đáp ứng một số điều kiện, như hạn chế chuỗi cửa hàng lớn, quảng bá nông sản địa phương.
+1620|Tiệm lâu đời này giữ vững cách làm truyền thống, gìn giữ hương vị ngon không đổi suốt trăm năm.
+1994|Sau khi học từ xa phổ biến, các nhà giáo dục nhận thấy "khoảng cách số" ngày càng rõ. Học sinh nhà khá giả có mạng và thiết bị ổn định nên việc học gần như không bị ảnh hưởng, còn trẻ em gia đình khó khăn có thể vì thiếu máy tính mà theo không kịp, khiến bất bình đẳng giáo dục càng thêm lớn.
+1359|Hai bên đàm phán suốt một tháng, cuối cùng đã đạt được đồng thuận.
+1533|Người ở trong đó dễ lầm tưởng quan điểm của mình là số đông, ngày càng kém bao dung với ý kiến khác, từ đó làm sự đối lập trong xã hội thêm gay gắt.
+1590|Phát biểu của anh ấy trong cuộc họp trúng ngay trọng tâm, gây ra thảo luận sôi nổi giữa những người tham dự.
+1463|Các thị trấn gia nhập liên minh "thành phố chậm" phải đáp ứng một số điều kiện, như hạn chế chuỗi cửa hàng lớn, quảng bá nông sản địa phương.
+1728|Thành quả nghiên cứu của anh ấy được giới học thuật quốc tế đánh giá rất cao.
+1277|Khảo sát cho thấy tuy thời gian đi lại của nhân viên giảm, nhưng gần một nửa cho biết ranh giới giữa công việc và cuộc sống trở nên mờ nhạt, tan làm rồi vẫn thường phải trả lời tin nhắn.
+1325|Thành quả nghiên cứu của anh ấy được giới học thuật quốc tế đánh giá rất cao.
+2015|Ngoài ra, thư viện vừa lắp thêm máy mượn sách tự động, bạn đọc không cần xếp hàng mà vẫn tự làm được thủ tục mượn sách.
+3001|Chính phủ nên lắng nghe ý kiến các bên, xây dựng phương án vừa công bằng vừa hiệu quả.
+2741|Các thị trấn gia nhập liên minh "thành phố chậm" phải đáp ứng một số điều kiện, như hạn chế chuỗi cửa hàng lớn, quảng bá nông sản địa phương.
+2901|Doanh nhân này tay trắng lập nghiệp, quá trình phấn đấu của ông truyền cảm hứng cho vô số người trẻ.
+2658|Anh ấy thể hiện rất xuất sắc trong cuộc thi, được ban giám khảo nhất trí khen ngợi.
+2683|Tuy chính phủ lần lượt đưa ra trợ cấp nuôi con, kéo dài thời gian nghỉ chăm con, nhưng hiệu quả còn hạn chế.
+2468|Tiểu Trần vốn định cuối tuần đi Hoa Liên du lịch, nhưng bão sắp đến, tàu hỏa có thể ngừng chạy.
+2856|Chính phủ nên lắng nghe ý kiến các bên, xây dựng phương án vừa công bằng vừa hiệu quả.
+2535|Các học giả phân tích rằng giá nhà cao, giờ làm dài và quan niệm phân công truyền thống trong gia đình mới là nguyên nhân gốc rễ khiến người trẻ chần chừ sinh con. Nếu không giải quyết từ gốc cơ cấu, chỉ dựa vào trợ cấp e khó đảo ngược xu hướng.
+7199|Người ở trong đó dễ lầm tưởng quan điểm của mình là số đông, ngày càng kém bao dung với ý kiến khác, từ đó làm sự đối lập trong xã hội thêm gay gắt.
+6344|Có bình luận chỉ ra thuật toán mạng xã hội có xu hướng đẩy nội dung mà người dùng vốn đã đồng tình, lâu dần tạo thành "buồng vang".
+7447|Nghiên cứu tâm lý học phát hiện khi ra quyết định, con người thường chịu "hiệu ứng mỏ neo", con số tiếp xúc đầu tiên vô thức trở thành chuẩn để phán đoán.
+6518|Tỷ lệ sinh của Đài Loan lâu nay ở mức thấp, đã trở thành một trong những nơi có tỷ lệ sinh thấp nhất thế giới.
+5122|Con phố cổ này trước đây từng rất nhộn nhịp, về sau vì giao thông đổi tuyến nên sa sút.
+5395|Nhiều người tưởng uống nhiều cà phê giúp tỉnh táo, nhưng bác sĩ lưu ý uống quá nhiều trong ngày lại ảnh hưởng giấc ngủ, khiến hôm sau càng mệt hơn.
+5736|Sau khi học từ xa phổ biến, các nhà giáo dục nhận thấy "khoảng cách số" ngày càng rõ. Học sinh nhà khá giả có mạng và thiết bị ổn định nên việc học gần như không bị ảnh hưởng, còn trẻ em gia đình khó khăn có thể vì thiếu máy tính mà theo không kịp, khiến bất bình đẳng giáo dục càng thêm lớn.
+5856|Thế nhưng ở thành phố tấc đất tấc vàng, mảng xanh thường là thứ đầu tiên bị hy sinh cho phát triển.
+5398|Trong thời đại bùng nổ thông tin, rèn luyện tư duy phản biện càng đặc biệt quan trọng.
+9305|Xe rác ở Đài Loan mỗi tối xuất hiện vào giờ và địa điểm cố định, phát nhạc nhắc mọi người ra đổ rác.
+9393|Doanh nhân này tay trắng lập nghiệp, quá trình phấn đấu của ông truyền cảm hứng cho vô số người trẻ.
+9403|Ví dụ, cửa hàng ghi giá gốc thật cao rồi giảm giá, người mua dễ thấy mình được hời, dù giá sau giảm thật ra không hề thấp.
+9117|Những người ủng hộ cho rằng bớt đồ không cần thiết không chỉ giúp chỗ ở gọn gàng hơn mà còn giúp ta nhận ra điều mình thật sự coi trọng.
+8508|Tuy nhiên gần đây một số chợ đêm vì vắng khách, các sạp hàng lần lượt rời đi, đành phải rút ngắn giờ mở cửa.
