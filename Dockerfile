@@ -5,7 +5,7 @@ FROM python:3.12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends curl unzip nodejs npm && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt uvicorn
 COPY . .
 ENV REFLEX_TELEMETRY_ENABLED=false PYTHONUNBUFFERED=1 PORT=10000
 # Build the pages now. The browser later talks to the server on the same address.
