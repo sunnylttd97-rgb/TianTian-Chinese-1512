@@ -74,6 +74,9 @@ def _sem() -> asyncio.Semaphore:
     return _gate
 
 
+_cool_until = 0.0  # khi mọi model đều hết lượt: tạm nghỉ, không gọi tiếp cho đỡ tốn lượt miễn phí
+
+
 _RETRY_CODES = ("404", "NOT_FOUND", "503", "UNAVAILABLE", "overloaded", "429", "RESOURCE_EXHAUSTED", "quota")
 
 
@@ -226,7 +229,10 @@ async def generate(
         temperature=temperature,
         response_mime_type="application/json" if json_mode else None,
     )
-    global _picked_model
+    global _picked_model, _cool_until
+    import time as _time
+    if _time.time() < _cool_until:
+        raise AIError("busy", "cooling down")
     model = _picked_model or (MODEL_SMART if smart else MODEL)
     try:
         async with _sem():
@@ -269,7 +275,9 @@ async def generate(
         if GH_TOKEN and PROVIDER != "gemini" and ("401" in msg or "403" in msg or "UNAUTHENTICATED" in msg or "API_KEY" in msg):
             print("[tt.ai] Gemini key rejected, using the fallback AI instead", flush=True)
             return await _gh_generate(msgs, images, json_mode, temperature)
-        if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
+        if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "503" in msg or "UNAVAILABLE" in msg:
+            _cool_until = _time.time() + float(os.getenv("AI_COOLDOWN", "120"))
+            print("[tt.ai] all Gemini models busy or out of free quota; pausing AI calls for a while", flush=True)
             raise AIError("busy", msg[:200]) from e
         raise AIError("failed", msg[:300]) from e
     text = (r.text or "").strip()

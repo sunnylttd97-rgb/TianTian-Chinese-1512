@@ -54,7 +54,7 @@ T: dict[str, dict[str, str]] = {
         "listen": "Nghe", "busy": "AI đang xử lý…", "words": "từ", "lessons": "bài",
         "ai_no_key": "Chưa cài khóa Gemini trên máy chủ (biến GEMINI_API_KEY).",
         "ai_limit": "Bạn đã dùng hết lượt AI hôm nay. Mai quay lại nhé.",
-        "ai_busy": "Gemini đang quá tải. Thử lại sau ít phút.",
+        "ai_busy": "AI tạm hết lượt miễn phí hoặc đang quá tải. Thử lại sau ít phút.",
         "ai_failed": "AI chưa trả lời được. Thử lại nhé.",
         # trang chủ
         "hello": "Hôm nay học gì nhỉ?",
@@ -175,7 +175,7 @@ T: dict[str, dict[str, str]] = {
         "listen": "Listen", "busy": "AI is working…", "words": "words", "lessons": "lessons",
         "ai_no_key": "The Gemini key is not set on the server (GEMINI_API_KEY).",
         "ai_limit": "You have used today's AI quota. Come back tomorrow.",
-        "ai_busy": "Gemini is busy. Try again in a few minutes.",
+        "ai_busy": "The AI is out of free requests or busy. Try again in a few minutes.",
         "ai_failed": "The AI could not answer. Please try again.",
         "hello": "What shall we learn today?",
         "hero_lead": "112 lessons on the TOCFL framework, from Novice to Mastery. Each has vocabulary, dialogue, reading, grammar and practice.",

@@ -416,7 +416,7 @@ class Exam(S):
                         return r
                 except ai.AIError as e:
                     print(f"[tt.exam] AI paper part {j['pid']} try {k + 1}: {e.code} {getattr(e, 'detail', '')[:160]}", flush=True)
-                    if e.code in ("no_key", "limit"):
+                    if e.code in ("no_key", "limit", "busy"):
                         raise
             raise ai.AIError("failed")
 
