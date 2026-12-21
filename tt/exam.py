@@ -397,7 +397,9 @@ class Exam(S):
                 f"You write questions for a {LVL_DESC[band]} {j['sk']} mock test, in Traditional Chinese with Taiwan usage. Make every question have exactly one clearly correct option, "
                 f"plausible distractors, and vary the position of the correct answer. {j['spec']}\nWrite {'the object' if j['type'] == 'para' else 'exactly ' + str(j['n']) + ' questions'}. Answer only with JSON: {shape}."
             )
-            for _ in range(2):
+            for k in range(3):
+                if k:
+                    await asyncio.sleep(3 * k)
                 try:
                     r = await ai.generate_json(prompt, user=user, smart=True, temperature=0.8)
                     ok = False
@@ -413,6 +415,7 @@ class Exam(S):
                             self.made += 1
                         return r
                 except ai.AIError as e:
+                    print(f"[tt.exam] AI paper part {j['pid']} try {k + 1}: {e.code} {getattr(e, 'detail', '')[:160]}", flush=True)
                     if e.code in ("no_key", "limit"):
                         raise
             raise ai.AIError("failed")

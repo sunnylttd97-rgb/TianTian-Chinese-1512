@@ -63,6 +63,18 @@ print(f"[tt.ai] provider={PROVIDER or 'auto'} gemini_key={'yes' if os.getenv('GE
 
 _picked_model: str | None = None
 _ranked: list[str] = []
+# Gói Gemini miễn phí chỉ cho vài lượt gọi mỗi phút: gọi tối đa 3 lượt cùng lúc để không bị từ chối (429).
+_gate: asyncio.Semaphore | None = None
+
+
+def _sem() -> asyncio.Semaphore:
+    global _gate
+    if _gate is None:
+        _gate = asyncio.Semaphore(int(os.getenv("AI_CONCURRENCY", "3")))
+    return _gate
+
+
+_RETRY_CODES = ("404", "NOT_FOUND", "503", "UNAVAILABLE", "overloaded", "429", "RESOURCE_EXHAUSTED", "quota")
 
 
 def _pick_model(client) -> str | None:
@@ -217,32 +229,43 @@ async def generate(
     global _picked_model
     model = _picked_model or (MODEL_SMART if smart else MODEL)
     try:
-        try:
-            r = await client.aio.models.generate_content(model=model, contents=contents, config=cfg)
-        except Exception as e:  # noqa: BLE001
-            # Model không có với khóa này (404) hoặc đang quá tải (503): thử lần lượt các model khác.
-            m0 = str(e)
-            if not any(c in m0 for c in ("404", "NOT_FOUND", "503", "UNAVAILABLE", "overloaded")):
-                raise
-            print(f"[tt.ai] Gemini model {model} failed: {m0[:160]}", flush=True)
-            if not _ranked:
-                await asyncio.to_thread(_pick_model, client)
-            last = e
+        async with _sem():
+            model = _picked_model or model  # lượt chờ phía sau dùng luôn model đã chạy được
             r = None
-            for alt in [x for x in _ranked if x != model][:5]:
+            last: Exception | None = None
+            for attempt in range(2):
                 try:
-                    r = await client.aio.models.generate_content(model=alt, contents=contents, config=cfg)
-                    _picked_model = alt
-                    print(f"[tt.ai] using Gemini model {alt}", flush=True)
+                    r = await client.aio.models.generate_content(model=model, contents=contents, config=cfg)
                     break
-                except Exception as e2:  # noqa: BLE001
-                    last = e2
-                    print(f"[tt.ai] Gemini model {alt} failed: {str(e2)[:160]}", flush=True)
+                except Exception as e:  # noqa: BLE001
+                    # Model không có với khóa này (404), quá tải (503) hay hết lượt (429): thử lần lượt các model khác.
+                    m0 = str(e)
+                    if not any(c in m0 for c in _RETRY_CODES):
+                        raise
+                    last = e
+                    print(f"[tt.ai] Gemini model {model} failed: {m0[:160]}", flush=True)
+                    if not _ranked:
+                        await asyncio.to_thread(_pick_model, client)
+                    for alt in [x for x in _ranked if x != model][:5]:
+                        try:
+                            r = await client.aio.models.generate_content(model=alt, contents=contents, config=cfg)
+                            _picked_model = model = alt
+                            print(f"[tt.ai] using Gemini model {alt}", flush=True)
+                            break
+                        except Exception as e2:  # noqa: BLE001
+                            last = e2
+                            print(f"[tt.ai] Gemini model {alt} failed: {str(e2)[:160]}", flush=True)
+                    if r is not None:
+                        break
+                    if attempt == 0:  # mọi model đều bận: đợi một chút rồi thử lại một lần
+                        await asyncio.sleep(float(os.getenv("AI_RETRY_WAIT", "12")))
             if r is None:
-                raise last
+                raise last or AIError("failed")
+    except AIError:
+        raise
     except Exception as e:  # noqa: BLE001
         msg = str(e)
-        print(f"[tt.ai] Gemini error ({MODEL_SMART if smart else MODEL}): {msg[:400]}", flush=True)
+        print(f"[tt.ai] Gemini error ({model}): {msg[:400]}", flush=True)
         if GH_TOKEN and PROVIDER != "gemini" and ("401" in msg or "403" in msg or "UNAUTHENTICATED" in msg or "API_KEY" in msg):
             print("[tt.ai] Gemini key rejected, using the fallback AI instead", flush=True)
             return await _gh_generate(msgs, images, json_mode, temperature)
