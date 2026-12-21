@@ -62,6 +62,7 @@ print(f"[tt.ai] provider={PROVIDER or 'auto'} gemini_key={'yes' if os.getenv('GE
 
 
 _picked_model: str | None = None
+_ranked: list[str] = []
 
 
 def _pick_model(client) -> str | None:
@@ -90,8 +91,9 @@ def _pick_model(client) -> str | None:
     pool = flash or [n for n in names if "gemini" in n and "embedding" not in n]
     if not pool:
         return None
-    _picked_model = sorted(pool, key=score, reverse=True)[0]
-    print(f"[tt.ai] using Gemini model {_picked_model}", flush=True)
+    _ranked[:] = sorted(pool, key=score, reverse=True)
+    _picked_model = _ranked[0]
+    print(f"[tt.ai] Gemini models to try: {', '.join(_ranked[:6])}", flush=True)
     return _picked_model
 
 
@@ -212,21 +214,32 @@ async def generate(
         temperature=temperature,
         response_mime_type="application/json" if json_mode else None,
     )
+    global _picked_model
     model = _picked_model or (MODEL_SMART if smart else MODEL)
     try:
         try:
             r = await client.aio.models.generate_content(model=model, contents=contents, config=cfg)
         except Exception as e:  # noqa: BLE001
-            # Tên model không có với khóa này: hỏi Google danh sách rồi thử lại một lần.
-            if "404" in str(e) or "NOT_FOUND" in str(e):
-                print(f"[tt.ai] Gemini model {model} not available: {str(e)[:160]}", flush=True)
-                alt = await asyncio.to_thread(_pick_model, client)
-                if alt and alt != model:
-                    r = await client.aio.models.generate_content(model=alt, contents=contents, config=cfg)
-                else:
-                    raise
-            else:
+            # Model không có với khóa này (404) hoặc đang quá tải (503): thử lần lượt các model khác.
+            m0 = str(e)
+            if not any(c in m0 for c in ("404", "NOT_FOUND", "503", "UNAVAILABLE", "overloaded")):
                 raise
+            print(f"[tt.ai] Gemini model {model} failed: {m0[:160]}", flush=True)
+            if not _ranked:
+                await asyncio.to_thread(_pick_model, client)
+            last = e
+            r = None
+            for alt in [x for x in _ranked if x != model][:5]:
+                try:
+                    r = await client.aio.models.generate_content(model=alt, contents=contents, config=cfg)
+                    _picked_model = alt
+                    print(f"[tt.ai] using Gemini model {alt}", flush=True)
+                    break
+                except Exception as e2:  # noqa: BLE001
+                    last = e2
+                    print(f"[tt.ai] Gemini model {alt} failed: {str(e2)[:160]}", flush=True)
+            if r is None:
+                raise last
     except Exception as e:  # noqa: BLE001
         msg = str(e)
         print(f"[tt.ai] Gemini error ({MODEL_SMART if smart else MODEL}): {msg[:400]}", flush=True)
