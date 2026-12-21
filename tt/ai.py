@@ -46,6 +46,9 @@ GH_TOKEN = os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN") or ""
 GH_MODEL = os.getenv("GITHUB_MODEL", "openai/gpt-4.1-mini")
 GH_URL = os.getenv("GITHUB_MODELS_URL", "https://models.github.ai/inference/chat/completions")
 PROVIDER = os.getenv("AI_PROVIDER", "").lower()  # "gemini", "github" hoặc để trống (Gemini, lỗi khóa thì chuyển sang GitHub Models)
+# Ghi ra log khi khởi động để biết app đang dùng AI nào (không in khóa).
+print(f"[tt.ai] provider={PROVIDER or 'auto'} gemini_key={'yes' if os.getenv('GEMINI_API_KEY') else 'no'} "
+      f"github_token={'yes (' + GH_TOKEN[:11] + '...)' if GH_TOKEN else 'no'} model={GH_MODEL}", flush=True)
 
 
 def available() -> bool:
@@ -78,6 +81,7 @@ def _gh_call(msgs: list[dict], images, json_mode: bool, temperature: float) -> s
             d = json.loads(raw)
         except ValueError as e:
             if code == 200 and raw.strip() and "html" not in ctype:  # có nơi trả thẳng câu trả lời dạng văn bản
+                print(f"[tt.ai] GitHub Models plain-text answer ({ctype}): {raw[:120]!r}", flush=True)
                 return raw.strip()
             msg = f"HTTP {code} {ctype}: {raw[:300]!r}"
             print(f"[tt.ai] GitHub Models error ({GH_MODEL}): {msg}", flush=True)
@@ -99,6 +103,7 @@ def _gh_call(msgs: list[dict], images, json_mode: bool, temperature: float) -> s
 
 async def _gh_generate(msgs, images, json_mode, temperature) -> str:
     if not GH_TOKEN:
+        print("[tt.ai] GitHub Models: no token (set GITHUB_MODELS_TOKEN)", flush=True)
         raise AIError("no_key")
     return await asyncio.to_thread(_gh_call, msgs, images, json_mode, temperature)
 
@@ -186,6 +191,7 @@ async def generate_json(prompt: str | list[dict], **kw) -> dict:
     try:
         return json.loads(m.group(0) if m else text)
     except Exception as e:  # noqa: BLE001
+        print(f"[tt.ai] could not read JSON from the AI answer: {text[:200]!r}", flush=True)
         raise AIError("parse", text[:200]) from e
 
 
