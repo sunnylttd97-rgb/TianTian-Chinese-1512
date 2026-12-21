@@ -61,6 +61,40 @@ print(f"[tt.ai] provider={PROVIDER or 'auto'} gemini_key={'yes' if os.getenv('GE
       f"fallback_key={'yes' if GH_TOKEN else 'no'} url={GH_URL} model={GH_MODEL}", flush=True)
 
 
+_picked_model: str | None = None
+
+
+def _pick_model(client) -> str | None:
+    """Hỏi Google danh sách model mà khóa này dùng được, chọn bản Flash mới nhất."""
+    global _picked_model
+    if _picked_model:
+        return _picked_model
+    names = []
+    try:
+        for m in client.models.list():
+            acts = getattr(m, "supported_actions", None) or []
+            n = (m.name or "").split("/")[-1]
+            if "generateContent" in acts or not acts:
+                names.append(n)
+    except Exception as e:  # noqa: BLE001
+        print(f"[tt.ai] could not list Gemini models: {str(e)[:200]}", flush=True)
+        return None
+    print(f"[tt.ai] Gemini models for this key: {', '.join(names[:40])}", flush=True)
+
+    def score(n: str):
+        nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", n)]
+        bad = any(w in n for w in ("lite", "preview", "exp", "image", "tts", "audio", "live", "embedding", "thinking"))
+        return (not bad, nums[0] if nums else 0, -len(n))
+
+    flash = [n for n in names if "flash" in n and not any(w in n for w in ("image", "tts", "audio", "live", "embedding"))]
+    pool = flash or [n for n in names if "gemini" in n and "embedding" not in n]
+    if not pool:
+        return None
+    _picked_model = sorted(pool, key=score, reverse=True)[0]
+    print(f"[tt.ai] using Gemini model {_picked_model}", flush=True)
+    return _picked_model
+
+
 def available() -> bool:
     return bool(os.getenv("GEMINI_API_KEY") or os.getenv("TT_AI_MOCK") or GH_TOKEN)
 
@@ -178,8 +212,21 @@ async def generate(
         temperature=temperature,
         response_mime_type="application/json" if json_mode else None,
     )
+    model = _picked_model or (MODEL_SMART if smart else MODEL)
     try:
-        r = await client.aio.models.generate_content(model=MODEL_SMART if smart else MODEL, contents=contents, config=cfg)
+        try:
+            r = await client.aio.models.generate_content(model=model, contents=contents, config=cfg)
+        except Exception as e:  # noqa: BLE001
+            # Tên model không có với khóa này: hỏi Google danh sách rồi thử lại một lần.
+            if "404" in str(e) or "NOT_FOUND" in str(e):
+                print(f"[tt.ai] Gemini model {model} not available: {str(e)[:160]}", flush=True)
+                alt = await asyncio.to_thread(_pick_model, client)
+                if alt and alt != model:
+                    r = await client.aio.models.generate_content(model=alt, contents=contents, config=cfg)
+                else:
+                    raise
+            else:
+                raise
     except Exception as e:  # noqa: BLE001
         msg = str(e)
         print(f"[tt.ai] Gemini error ({MODEL_SMART if smart else MODEL}): {msg[:400]}", flush=True)
