@@ -41,14 +41,24 @@ _client = None
 _usage: dict[tuple[str, str], int] = {}
 
 
-# Dự phòng: GitHub Models (API kiểu OpenAI). Trong GitHub Codespaces có sẵn GITHUB_TOKEN nên không cần khóa riêng.
-GH_TOKEN = os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN") or ""
-GH_MODEL = os.getenv("GITHUB_MODEL", "openai/gpt-4.1-mini")
-GH_URL = os.getenv("GITHUB_MODELS_URL", "https://models.github.ai/inference/chat/completions")
-PROVIDER = os.getenv("AI_PROVIDER", "").lower()  # "gemini", "github" hoặc để trống (Gemini, lỗi khóa thì chuyển sang GitHub Models)
+# AI dự phòng theo chuẩn OpenAI (chat/completions). Mặc định dùng Groq (miễn phí, không cần thẻ).
+# Đặt AI_PROVIDER=groq và GROQ_API_KEY. Có thể dùng nhà cung cấp khác bằng OPENAI_COMPAT_URL/KEY/MODEL.
+# (GitHub Models đã ngừng hoạt động từ 30/07/2026 nên không dùng nữa.)
+PROVIDER = os.getenv("AI_PROVIDER", "").lower()  # "gemini", "groq", "openai" hoặc để trống (tự chọn)
+_OAI = {
+    "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY", "openai/gpt-oss-120b",
+             "meta-llama/llama-4-scout-17b-16e-instruct"),
+    "openai": ("https://api.openai.com/v1/chat/completions", "OPENAI_API_KEY", "gpt-4.1-mini", "gpt-4.1-mini"),
+}
+_auto = next((k for k in ("groq", "openai") if os.getenv(_OAI[k][1])), "groq")
+_url, _keyname, _model, _vmodel = _OAI.get(PROVIDER, _OAI[_auto])
+GH_URL = os.getenv("OPENAI_COMPAT_URL", _url)
+GH_TOKEN = os.getenv("OPENAI_COMPAT_KEY") or os.getenv(_keyname) or ""
+GH_MODEL = os.getenv("OPENAI_COMPAT_MODEL") or os.getenv("GROQ_MODEL") or _model
+GH_VISION_MODEL = os.getenv("OPENAI_COMPAT_VISION_MODEL") or _vmodel
 # Ghi ra log khi khởi động để biết app đang dùng AI nào (không in khóa).
 print(f"[tt.ai] provider={PROVIDER or 'auto'} gemini_key={'yes' if os.getenv('GEMINI_API_KEY') else 'no'} "
-      f"github_token={'yes (' + GH_TOKEN[:11] + '...)' if GH_TOKEN else 'no'} model={GH_MODEL}", flush=True)
+      f"fallback_key={'yes' if GH_TOKEN else 'no'} url={GH_URL} model={GH_MODEL}", flush=True)
 
 
 def available() -> bool:
@@ -68,12 +78,12 @@ def _gh_call(msgs: list[dict], images, json_mode: bool, temperature: float) -> s
             out.append({"role": role, "content": parts + [{"type": "text", "text": m["content"]}]})
         else:
             out.append({"role": role, "content": m["content"]})
-    body = {"model": GH_MODEL, "messages": out, "temperature": temperature}
+    body = {"model": GH_VISION_MODEL if images else GH_MODEL, "messages": out, "temperature": temperature}
     if json_mode:
         body["response_format"] = {"type": "json_object"}
     req = urllib.request.Request(GH_URL, data=json.dumps(body).encode(), method="POST", headers={
         "Authorization": f"Bearer {GH_TOKEN}", "Content-Type": "application/json", "Accept": "application/json",
-        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "tiantian-chinese"})
+        "User-Agent": "tiantian-chinese"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             raw, code, ctype = r.read().decode(errors="replace"), r.status, r.headers.get("Content-Type", "")
@@ -81,17 +91,17 @@ def _gh_call(msgs: list[dict], images, json_mode: bool, temperature: float) -> s
             d = json.loads(raw)
         except ValueError as e:
             if code == 200 and raw.strip() and "html" not in ctype:  # có nơi trả thẳng câu trả lời dạng văn bản
-                print(f"[tt.ai] GitHub Models plain-text answer ({ctype}): {raw[:120]!r}", flush=True)
+                print(f"[tt.ai] AI plain-text answer ({ctype}): {raw[:120]!r}", flush=True)
                 return raw.strip()
             msg = f"HTTP {code} {ctype}: {raw[:300]!r}"
-            print(f"[tt.ai] GitHub Models error ({GH_MODEL}): {msg}", flush=True)
+            print(f"[tt.ai] AI error ({GH_MODEL}): {msg}", flush=True)
             raise AIError("failed", msg) from e
     except urllib.error.HTTPError as e:
         msg = f"{e.code} {e.read().decode(errors='replace')[:300]}"
-        print(f"[tt.ai] GitHub Models error ({GH_MODEL}): {msg}", flush=True)
+        print(f"[tt.ai] AI error ({GH_MODEL}): {msg}", flush=True)
         raise AIError("busy" if e.code == 429 else "failed", msg) from e
     except Exception as e:  # noqa: BLE001
-        print(f"[tt.ai] GitHub Models error ({GH_MODEL}): {e}", flush=True)
+        print(f"[tt.ai] AI error ({GH_MODEL}): {e}", flush=True)
         raise AIError("failed", str(e)[:300]) from e
     if not isinstance(d, dict) or "choices" not in d:
         return raw.strip()  # câu trả lời JSON của model được trả thẳng, không bọc trong "choices"
@@ -103,7 +113,7 @@ def _gh_call(msgs: list[dict], images, json_mode: bool, temperature: float) -> s
 
 async def _gh_generate(msgs, images, json_mode, temperature) -> str:
     if not GH_TOKEN:
-        print("[tt.ai] GitHub Models: no token (set GITHUB_MODELS_TOKEN)", flush=True)
+        print("[tt.ai] no AI key (set GROQ_API_KEY or GEMINI_API_KEY)", flush=True)
         raise AIError("no_key")
     return await asyncio.to_thread(_gh_call, msgs, images, json_mode, temperature)
 
@@ -152,7 +162,7 @@ async def generate(
         return _mock(prompt if isinstance(prompt, str) else prompt[-1]["content"])
     bump(user)
     msgs = [{"role": "user", "content": prompt}] if isinstance(prompt, str) else prompt
-    if PROVIDER == "github" or (not os.getenv("GEMINI_API_KEY") and GH_TOKEN):
+    if PROVIDER in ("groq", "openai", "github") or (not os.getenv("GEMINI_API_KEY") and GH_TOKEN):
         return await _gh_generate(msgs, images, json_mode, temperature)
     from google.genai import types
 
@@ -174,7 +184,7 @@ async def generate(
         msg = str(e)
         print(f"[tt.ai] Gemini error ({MODEL_SMART if smart else MODEL}): {msg[:400]}", flush=True)
         if GH_TOKEN and PROVIDER != "gemini" and ("401" in msg or "403" in msg or "UNAUTHENTICATED" in msg or "API_KEY" in msg):
-            print("[tt.ai] Gemini key rejected, using GitHub Models instead", flush=True)
+            print("[tt.ai] Gemini key rejected, using the fallback AI instead", flush=True)
             return await _gh_generate(msgs, images, json_mode, temperature)
         if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
             raise AIError("busy", msg[:200]) from e
